@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%" role="img" aria-label="Ten Cua Ban — Deep Learning Research &amp; Polymath Builder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="78%" cy="35%" r="38%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="90%" cy="75%" r="35%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" fill-opacity="0.7" />
+    </pattern>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .pulse { animation: pulseAnim 2.8s ease-in-out infinite; }
+      .flow1 { stroke-dasharray: 5 7; animation: dashFlow 14s linear infinite; }
+      .flow2 { stroke-dasharray: 4 8; animation: dashFlow 18s linear infinite reverse; }
+      @keyframes pulseAnim {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -120; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#bgGrad)" stroke="#d0d7de" stroke-width="1.5" />
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#dotGrid)" />
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#glowBlue)" />
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="url(#glowViolet)" />
+
+  <!-- Top Accent Line -->
+  <rect x="44" y="1" width="220" height="2.5" rx="1.25" fill="url(#accentGrad)" />
+
+  <!-- Left Editorial Column -->
+  <!-- Status Pill -->
+  <g transform="translate(48, 36)">
+    <rect x="0" y="0" width="492" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+    <circle cx="16" cy="14" r="4" fill="#059669" class="pulse" />
+    <text x="30" y="18" fill="#57606a" font-size="11.5" font-weight="600" letter-spacing="0.6" class="mono">CS UNDERGRAD · AI RESEARCH · OPEN TO COLLAB &amp; INTERNSHIPS</text>
+  </g>
+
+  <!-- Breadcrumb -->
+  <text x="48" y="96" fill="#0969da" font-size="13" font-weight="600" class="mono">~/lab/profile <tspan fill="#8c959f">$</tspan> <tspan fill="#24292f">cat identity.toml</tspan></text>
+
+  <!-- Main Heading -->
+  <text x="48" y="148" fill="#0f172a" font-size="44" font-weight="800" letter-spacing="-0.8" class="sans">Ten Cua Ban <tspan fill="#64748b" font-size="24" font-weight="400" class="mono">@github-username</tspan></text>
+
+  <!-- Primary Role / Subtitle -->
+  <text x="48" y="184" fill="#334155" font-size="16.5" font-weight="600" class="sans">
+    Deep Learning Research <tspan fill="#94a3b8">·</tspan> LLM &amp; Agent Systems <tspan fill="#94a3b8">·</tspan> Systems &amp; Full-Stack Builder
+  </text>
+
+  <!-- Research Philosophy -->
+  <text x="48" y="216" fill="#57606a" font-size="14" font-style="italic" class="sans">
+    "Derive from first principles, optimize close to the metal, and ship research into usable tools."
+  </text>
+
+  <!-- Bottom Domain Keycaps -->
+  <g transform="translate(48, 246)" class="mono" font-size="12" font-weight="500">
+    <rect x="0" y="0" width="142" height="30" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-opacity="0.4" stroke-width="1" />
+    <text x="14" y="19" fill="#0369a1">◈ Deep Learning</text>
+
+    <rect x="152" y="0" width="132" height="30" rx="7" fill="#eef2ff" stroke="#4f46e5" stroke-opacity="0.4" stroke-width="1" />
+    <text x="166" y="19" fill="#4338ca">◇ LLM / Agents</text>
+
+    <rect x="294" y="0" width="148" height="30" rx="7" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+    <text x="308" y="19" fill="#334155">⚡ Systems / C++</text>
+
+    <rect x="452" y="0" width="128" height="30" rx="7" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+    <text x="466" y="19" fill="#334155">▣ Full-Stack</text>
+
+    <rect x="590" y="0" width="128" height="30" rx="7" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+    <text x="604" y="19" fill="#334155">∑ Algorithms</text>
+  </g>
+
+  <!-- Right Bento Card: Neural & Systems Blueprint -->
+  <g transform="translate(772, 34)">
+    <rect x="0" y="0" width="382" height="252" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2" />
+
+    <!-- Window Header -->
+    <line x1="0" y1="34" x2="382" y2="34" stroke="#e2e8f0" stroke-width="1" />
+    <circle cx="18" cy="17" r="4.5" fill="#ff5f56" />
+    <circle cx="33" cy="17" r="4.5" fill="#ffbd2e" />
+    <circle cx="48" cy="17" r="4.5" fill="#27c93f" />
+    <text x="70" y="21" fill="#64748b" font-size="11" class="mono">attention_graph.py — torch.compile</text>
+    <text x="334" y="21" fill="#059669" font-size="10.5" font-weight="600" class="mono">CUDA</text>
+
+    <!-- Neural / Attention DAG Visualization -->
+    <g transform="translate(26, 52)">
+      <line x1="28" y1="24" x2="124" y2="16" stroke="#0284c7" stroke-opacity="0.45" stroke-width="1.2" class="flow1" />
+      <line x1="28" y1="24" x2="124" y2="56" stroke="#4f46e5" stroke-opacity="0.35" stroke-width="1.2" />
+      <line x1="28" y1="24" x2="124" y2="96" stroke="#cbd5e1" stroke-width="1" />
+
+      <line x1="28" y1="60" x2="124" y2="16" stroke="#0284c7" stroke-opacity="0.3" stroke-width="1" />
+      <line x1="28" y1="60" x2="124" y2="56" stroke="#0284c7" stroke-opacity="0.6" stroke-width="1.4" class="flow1" />
+      <line x1="28" y1="60" x2="124" y2="96" stroke="#4f46e5" stroke-opacity="0.45" stroke-width="1.2" />
+
+      <line x1="28" y1="96" x2="124" y2="56" stroke="#cbd5e1" stroke-width="1" />
+      <line x1="28" y1="96" x2="124" y2="96" stroke="#059669" stroke-opacity="0.55" stroke-width="1.3" class="flow2" />
+
+      <line x1="124" y1="16" x2="222" y2="36" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1.3" class="flow1" />
+      <line x1="124" y1="56" x2="222" y2="36" stroke="#4f46e5" stroke-opacity="0.55" stroke-width="1.3" />
+      <line x1="124" y1="56" x2="222" y2="78" stroke="#0284c7" stroke-opacity="0.5" stroke-width="1.3" class="flow2" />
+      <line x1="124" y1="96" x2="222" y2="78" stroke="#059669" stroke-opacity="0.55" stroke-width="1.3" />
+
+      <line x1="222" y1="36" x2="302" y2="57" stroke="#059669" stroke-opacity="0.75" stroke-width="1.6" class="flow1" />
+      <line x1="222" y1="78" x2="302" y2="57" stroke="#0284c7" stroke-opacity="0.75" stroke-width="1.6" class="flow1" />
+
+      <!-- Input Nodes (Q, K, V) -->
+      <circle cx="28" cy="24" r="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6" />
+      <text x="24" y="28" fill="#0369a1" font-size="9.5" font-weight="600" class="mono">Q</text>
+
+      <circle cx="28" cy="60" r="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6" />
+      <text x="24" y="64" fill="#4338ca" font-size="9.5" font-weight="600" class="mono">K</text>
+
+      <circle cx="28" cy="96" r="9" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+      <text x="24" y="100" fill="#047857" font-size="9.5" font-weight="600" class="mono">V</text>
+
+      <!-- Hidden Nodes -->
+      <circle cx="124" cy="16" r="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+      <circle cx="124" cy="56" r="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8" />
+      <circle cx="124" cy="56" r="3.5" fill="#4f46e5" />
+      <circle cx="124" cy="96" r="8" fill="#ffffff" stroke="#059669" stroke-width="1.5" />
+
+      <!-- Fusion Nodes -->
+      <rect x="206" y="24" width="32" height="24" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.4" />
+      <text x="213" y="40" fill="#0369a1" font-size="9.5" font-weight="600" class="mono">σ·W</text>
+
+      <rect x="206" y="66" width="32" height="24" rx="6" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.4" />
+      <text x="213" y="82" fill="#4338ca" font-size="9.5" font-weight="600" class="mono">MLP</text>
+
+      <!-- Output Node -->
+      <circle cx="302" cy="57" r="14" fill="#f8fafc" stroke="url(#accentGrad)" stroke-width="2" />
+      <text x="295" y="61" fill="#0f172a" font-size="10.5" font-weight="700" class="mono">z*</text>
+    </g>
+
+    <!-- Bottom Telemetry Console Strip -->
+    <g transform="translate(16, 174)">
+      <rect x="0" y="0" width="350" height="62" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+      <text x="14" y="22" fill="#475569" font-size="11" class="mono">
+        <tspan fill="#059669" font-weight="600">▸ focus</tspan>   representation_learning · llm_agents
+      </text>
+      <text x="14" y="40" fill="#475569" font-size="11" class="mono">
+        <tspan fill="#0284c7" font-weight="600">▸ stack</tspan>   pytorch · c++20 · typescript · rust
+      </text>
+      <text x="14" y="55" fill="#64748b" font-size="10" class="mono">
+        status: reproducing papers &amp; shipping open-source
+      </text>
+    </g>
+  </g>
+</svg>
