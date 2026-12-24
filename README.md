@@ -5,7 +5,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-      <img alt="Anh Khôi (@khoidesu) — Deep Learning Research, Multimodal AI &amp; Systems Builder" src="./assets/hero-dark.svg" width="100%" />
+      <img alt="Anh Khôi (@khoidesu) - Deep Learning Research, Multimodal AI &amp; Systems Builder" src="./assets/hero-dark.svg" width="100%" />
     </picture>
   </a>
 
@@ -40,7 +40,7 @@
 
 ## 🧭 About
 
-I'm **Anh Khôi** (`@khoidesu`), a Computer Science undergraduate at **UIT – VNU-HCM** (*University of Information Technology*) focused primarily on **Deep Learning, Computer Vision, and Multimodal AI Systems**. Coming from a high-school **Vietnam Olympiad in Informatics (`VOI`)** background in `C++`, I love bridging mathematical foundations and real-world software — from writing CNN backpropagation in raw `NumPy` without autograd and benchmarking multi-seed vision architectures for in-browser `ONNX` inference, to engineering sandboxed execution servers and multi-actor full-stack platforms.
+Hi guys, My name's **Anh Khôi** (`@khoidesu`), a Computer Science undergraduate at **UIT - VNU-HCM** (*University of Information Technology*) focused primarily on **Deep Learning, Computer Vision, and Multimodal AI Systems**. Coming from a high-school **Vietnam Olympiad in Informatics (`VOI`)** background in `C++`, I love bridging mathematical foundations and real-world software - from writing CNN backpropagation in raw `NumPy` without autograd and benchmarking multi-seed vision architectures for in-browser `ONNX` inference, to engineering sandboxed execution servers and multi-actor full-stack platforms.
 
 ```python
 from dataclasses import dataclass
@@ -64,7 +64,7 @@ class AnhKhoi:
   <tr>
     <td width="33%" valign="top">
       <samp><b>01 / WHITE-BOX DEEP LEARNING</b></samp><br /><br />
-      <sub>Verify mechanics from the ground up — code forward &amp; backward passes in pure NumPy tested against PyTorch, and run multi-seed controlled ablations (e.g., <code>ResNet-18</code> vs. skip-free <code>Plain-18</code>).</sub>
+      <sub>Verify mechanics from the ground up - code forward &amp; backward passes in pure NumPy tested against PyTorch, and run multi-seed controlled ablations (e.g., <code>ResNet-18</code> vs. skip-free <code>Plain-18</code>).</sub>
     </td>
     <td width="33%" valign="top">
       <samp><b>02 / MODEL-TO-INTERFACE LOOP</b></samp><br /><br />
@@ -72,7 +72,7 @@ class AnhKhoi:
     </td>
     <td width="33%" valign="top">
       <samp><b>03 / SYSTEMS &amp; ALGO RIGOR</b></samp><br /><br />
-      <sub>Shaped by Olympiad <code>C++</code> training — build multi-user platforms with per-tenant database sandboxing, transactional PostgreSQL outbox workers, and deterministic auto-grading.</sub>
+      <sub>Shaped by Olympiad <code>C++</code> training - build multi-user platforms with per-tenant database sandboxing, transactional PostgreSQL outbox workers, and deterministic auto-grading.</sub>
     </td>
   </tr>
 </table>
@@ -85,8 +85,8 @@ class AnhKhoi:
   <tr>
     <td colspan="2" valign="top">
       <samp><sub>◈ 01 · DEEP LEARNING ABLATION STUDY &amp; ZERO-SERVER EDGE INFERENCE</sub></samp>
-      <h3><a href="https://github.com/khoidesu/ImgDictGPT">ImgDictGPT</a> — Multi-Architecture CNN Benchmark &amp; Browser ONNX Playground</h3>
-      <p>Trained <b>5 CNN architectures from scratch</b> on CIFAR-10 across 3 random seeds (<code>SGD + Nesterov + OneCycleLR</code> on Tesla T4) to study residual gradient flow vs. parameter efficiency — led by <b>ResNet-18 (<code>93.37% ± 0.08</code> acc, <code>0.9337</code> Macro-F1)</b> alongside a skip-free <b>Plain-18</b> vanishing-gradient baseline, <b>EfficientNet-B0</b>, <b>MobileNetV1</b>, and a <b>0.15M-param Custom CNN</b>. Exported all checkpoints to <b>ONNX Runtime Web</b> inside a ChatGPT-style interface featuring 100% client-side inference, prediction entropy, top-1/top-2 margins, and 5-model consensus F1 heatmaps.</p>
+      <h3><a href="https://github.com/khoidesu/ImgDictGPT">ImgDictGPT</a> - Multi-Architecture CNN Benchmark &amp; Browser ONNX Playground</h3>
+      <p>Trained <b>5 CNN architectures from scratch</b> on CIFAR-10 across 3 random seeds (<code>SGD + Nesterov + OneCycleLR</code> on Tesla T4) to study residual gradient flow vs. parameter efficiency - led by <b>ResNet-18 (<code>93.37% ± 0.08</code> acc, <code>0.9337</code> Macro-F1)</b> alongside a skip-free <b>Plain-18</b> vanishing-gradient baseline, <b>EfficientNet-B0</b>, <b>MobileNetV1</b>, and a <b>0.15M-param Custom CNN</b>. Exported all checkpoints to <b>ONNX Runtime Web</b> inside a ChatGPT-style interface featuring 100% client-side inference, prediction entropy, top-1/top-2 margins, and 5-model consensus F1 heatmaps.</p>
       <p>
         <a href="https://github.com/khoidesu/ImgDictGPT"><img src="https://img.shields.io/github/stars/khoidesu/ImgDictGPT?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
         <img src="https://img.shields.io/badge/Inference-ONNX_Runtime_Web_(Zero--Server)-0284c7?style=flat-square" alt="ONNX Runtime Web" />
@@ -131,7 +131,7 @@ class AnhKhoi:
     <td width="50%" valign="top">
       <samp><sub>▣ 05 · FULL-STACK CAMPUS MARKETPLACE &amp; RBAC</sub></samp>
       <h3><a href="https://github.com/khoidesu/UIT-Trade-Shop">UIT-Trade-Shop</a></h3>
-      <p>Campus peer-to-peer storefront built for UIT students featuring a custom vanilla JavaScript SPA router, persistent cart store, <b>Flask</b> REST API, and <b>MongoDB</b> backend — enforced by an admin-approved <b>Student ID verification</b> &amp; role-based permission system.</p>
+      <p>Campus peer-to-peer storefront built for UIT students featuring a custom vanilla JavaScript SPA router, persistent cart store, <b>Flask</b> REST API, and <b>MongoDB</b> backend - enforced by an admin-approved <b>Student ID verification</b> &amp; role-based permission system.</p>
       <p>
         <a href="https://github.com/khoidesu/UIT-Trade-Shop"><img src="https://img.shields.io/github/stars/khoidesu/UIT-Trade-Shop?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
         <img src="https://img.shields.io/badge/Campus-UIT_Student_Verified-334155?style=flat-square" alt="UIT Marketplace" />
@@ -184,14 +184,8 @@ class AnhKhoi:
 ## 🧬 Polymath Technical Matrix
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&amp;theme=dark&amp;perline=16" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&amp;theme=light&amp;perline=16" />
-    <img alt="Technical Stack Icons" src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&amp;theme=dark&amp;perline=16" />
-  </picture>
+  <img alt="Technical Stack Icons" src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&theme=dark&perline=8" />
 </div>
-
-<br />
 
 | Layer | Core Languages & Ecosystem | What I Build With It |
 | :--- | :--- | :--- |
@@ -199,6 +193,76 @@ class AnhKhoi:
 | **◇ Applied AI & LLM Loops** | `Google Gemini API` `Three.js / R3F` `Jupyter` `ETA & Feasibility Models` | LLM-assisted OCR code repair, interactive 3D tensor/feature-map visualizers, decision-support prototypes |
 | **⚡ Backend, DBs & Sandboxes** | `FastAPI` `Flask` `Node.js` `PostgreSQL 16` `MS SQL Server 2022 (T-SQL)` `MongoDB` `SQLite` `Judge0` `Docker` | Per-candidate isolated SQL exam servers, transactional PostgreSQL outbox workers, sandboxed code runners |
 | **▣ Frontend & Algorithms** | `TypeScript` `JavaScript` `React` `Vite` `Leaflet` `Monaco Editor` `TailwindCSS` `C++` | Multi-window split-pane Control Towers, browser IDEs, VOI competitive programming & stress-test generators |
+
+---
+
+## 🏆 Honors, Hackathons & Competitions
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <samp><sub>⚡ TRACK 01 · AI &amp; ENGINEERING HACKATHONS</sub></samp>
+      <h4>Applied AI, Data &amp; Product Sprints</h4>
+      <p><sub>Building end-to-end working prototypes under 24–72h constraints - from problem framing and ML modeling to live multi-actor web deployments.</sub></p>
+      <p><kbd>Applied AI</kbd> <kbd>Rapid Prototyping</kbd> <kbd>System Design</kbd></p>
+    </td>
+    <td width="50%" valign="top">
+      <samp><sub>∑ TRACK 02 · OLYMPIAD &amp; COMPETITIVE PROGRAMMING</sub></samp>
+      <h4>Algorithmic Contests &amp; Academic Honors</h4>
+      <p><sub>High-school Olympiad training and national-level selection (<b>VOI</b>), plus university algorithmic contests focusing on graph theory, dynamic programming, and complexity bounds.</sub></p>
+      <p><kbd>C++</kbd> <kbd>VOI / Olympics</kbd> <kbd>Algorithms &amp; DS</kbd></p>
+    </td>
+  </tr>
+</table>
+
+<details open>
+  <summary><samp><b>2026</b></samp> &nbsp;🏅&nbsp; <b>UIT Research Idea Challenge</b> - <i>Top 12 / 118</i></summary>
+  <blockquote>
+    <sub>Ranked <b>Top 12 out of 118</b> submitted ideas with <b>DriftSpike</b>, an applied-AI research proposal, at the UIT Research Idea Challenge 2026.</sub>
+  </blockquote>
+</details>
+
+<details>
+  <summary><samp><b>2026</b></samp> &nbsp;🏅&nbsp; <b>LIKELION HACKATHON</b> - <i>Top 8 Best Idea</i></summary>
+  <blockquote>
+    <sub>Placed in the <b>Top 8 Best Ideas</b> with <b>LOGECTION</b> (the ideation stage of the <a href="https://github.com/khoidesu/PIVOT"><b>PIVOT</b></a> logistics AI Control Tower) at LIKELION HACKATHON 2026.</sub>
+  </blockquote>
+</details>
+
+<details>
+  <summary><samp><b>2026</b></samp> &nbsp;🏅&nbsp; <b>Fessior DevCamp - Dev DemoDay</b> - <i>Top 8 Best Idea</i></summary>
+  <blockquote>
+    <sub>Selected into the <b>Top 8 Best Ideas</b> at the Dev DemoDay of Fessior DevCamp 2026.</sub>
+  </blockquote>
+</details>
+
+<details>
+  <summary><samp><b>2026</b></samp> &nbsp;🏅&nbsp; <b>AI for Business Innovation</b> - <i>Competing Prototype</i></summary>
+  <blockquote>
+    <sub>Built <a href="https://github.com/khoidesu/PIVOT"><b>PIVOT (LOGECTION)</b></a>: 3-party logistics AI Control Tower combining Scikit-Learn ETA estimation, FastAPI, PostgreSQL 16 outbox workers, and a multi-window React/TypeScript UI.</sub>
+  </blockquote>
+</details>
+
+<details>
+  <summary><samp><b>Independent Research</b></samp> &nbsp;📄&nbsp; <b>CNN Architecture Variants on CIFAR-10</b> - <i>Unpublished, Co-authored</i></summary>
+  <blockquote>
+    <sub>Trained and benchmarked <b>8 CNN architectures</b> (AlexNet, ZFNet, VGG16, GoogLeNet, SE-ResNet18, ResNet-18, MobileNetV1, EfficientNet-B0) under a unified training/evaluation protocol, with ablation studies on residual connections, channel attention, and transfer learning. Best model (<b>pretrained ResNet-18</b>) reached <b>94.04% test accuracy</b>.</sub>
+  </blockquote>
+</details>
+
+<details>
+  <summary><samp><b>2024</b></samp> &nbsp;🏆&nbsp; <b>Vietnam Olympiad in Informatics (VOI) Track</b> - <i>Competitive Programming</i></summary>
+  <blockquote>
+    <sub>Intensive <code>C++</code> algorithmic training (<a href="https://github.com/khoidesu/VOI-solve"><b>VOI-solve</b></a>) &amp; automated differential test generator (<a href="https://github.com/khoidesu/CrTEST"><b>CrTEST</b></a>).</sub>
+  </blockquote>
+</details>
+
+<details>
+  <summary><samp><b>2024 – 2025</b></samp> &nbsp;🏆&nbsp; <b>National Excellent Student Team - Informatics</b> - <i>2 Consecutive Years</i></summary>
+  <blockquote>
+    <sub>Selected to the provincial team competing in Vietnam's National Excellent Student Examination (HSG Quốc Gia) in Informatics for <b>two consecutive years (2024 and 2025)</b>.</sub>
+  </blockquote>
+</details>
 
 ---
 
@@ -216,24 +280,6 @@ class AnhKhoi:
     <img src="./assets/generated/languages-dark.svg" alt="Codebase Language Footprint" width="49%" />
   </picture>
 </div>
-
-<details>
-  <summary><samp><b>📈 Expand Contribution Snake &amp; 3D Commit Landscape</b></samp></summary>
-  <br />
-  <div align="center">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile-snake-contrib/github-contribution-grid-snake-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile-snake-contrib/github-contribution-grid-snake.svg" />
-      <img alt="GitHub contribution snake" src="./profile-snake-contrib/github-contribution-grid-snake-dark.svg" width="100%" />
-    </picture>
-    <br /><br />
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-gitblock.svg" />
-      <img alt="3D contribution landscape" src="./profile-3d-contrib/profile-night-view.svg" width="100%" />
-    </picture>
-  </div>
-</details>
 
 ---
 
