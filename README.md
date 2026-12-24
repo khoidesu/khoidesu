@@ -1,23 +1,22 @@
 <div align="center">
 
   <!-- Custom Dark/Light Adaptive Editorial SVG Hero Banner -->
-  <a href="https://yourblog.dev">
+  <a href="https://github.com/khoidesu">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-      <img alt="Ten Cua Ban — Deep Learning Research, LLM Systems &amp; Polymath Builder" src="./assets/hero-dark.svg" width="100%" />
+      <img alt="Anh Khôi (@khoidesu) — Deep Learning Research, Multimodal AI &amp; Systems Builder" src="./assets/hero-dark.svg" width="100%" />
     </picture>
   </a>
 
   <br />
 
-  <!-- Restrained, High-Signal Identity & Research Links -->
+  <!-- High-Signal Identity & Academic Links -->
   <p>
-    <a href="https://yourblog.dev"><img src="https://img.shields.io/badge/Notebook_%26_Blog-yourblog.dev-0f172a?style=flat-square&logo=gitbook&logoColor=38bdf8" alt="Website &amp; Research Notes" /></a>
-    <a href="https://huggingface.co/github-username"><img src="https://img.shields.io/badge/Hugging_Face-Models_%26_Datasets-0f172a?style=flat-square&logo=huggingface&logoColor=fcd34d" alt="Hugging Face" /></a>
-    <a href="https://scholar.google.com"><img src="https://img.shields.io/badge/Scholar-Reading_%26_Preprints-0f172a?style=flat-square&logo=googlescholar&logoColor=818cf8" alt="Google Scholar" /></a>
-    <a href="https://www.linkedin.com/in/github-username"><img src="https://img.shields.io/badge/LinkedIn-Connect-0f172a?style=flat-square&logo=linkedin&logoColor=38bdf8" alt="LinkedIn" /></a>
-    <a href="mailto:you@email.com"><img src="https://img.shields.io/badge/Email-you%40email.com-0f172a?style=flat-square&logo=minutemailer&logoColor=34d399" alt="Email" /></a>
+    <a href="https://khoidesu.github.io"><img src="https://img.shields.io/badge/Homepage-khoidesu.github.io-0f172a?style=flat-square&logo=githubpages&logoColor=38bdf8" alt="Personal Website" /></a>
+    <a href="https://en.uit.edu.vn"><img src="https://img.shields.io/badge/University-UIT_·_VNU--HCM-0f172a?style=flat-square&logo=academia&logoColor=818cf8" alt="UIT - VNU-HCM" /></a>
+    <a href="https://github.com/khoidesu?tab=repositories"><img src="https://img.shields.io/badge/GitHub-@khoidesu-0f172a?style=flat-square&logo=github&logoColor=f0f6fc" alt="GitHub Repositories" /></a>
+    <a href="mailto:anhkhoi11077@gmail.com"><img src="https://img.shields.io/badge/Email-anhkhoi11077%40gmail.com-0f172a?style=flat-square&logo=minutemailer&logoColor=34d399" alt="Email" /></a>
   </p>
 
   <!-- Editorial Monospace Navigation -->
@@ -25,7 +24,7 @@
     <samp>
       <a href="#-about">01. About</a>
       &nbsp;·&nbsp;
-      <a href="#-featured-research--systems">02. Featured Work</a>
+      <a href="#-featured-research--systems">02. Featured Projects</a>
       &nbsp;·&nbsp;
       <a href="#-research-lab--study-vault">03. Learning Lab</a>
       &nbsp;·&nbsp;
@@ -41,41 +40,39 @@
 
 ## 🧭 About
 
-I'm **Ten Cua Ban**, a Computer Science undergraduate building at the intersection of **Deep Learning Research** and **end-to-end software engineering**. Right now, my main gravity is **neural architectures, representation learning, efficient LLM inference, and reasoning agents** — backed by years of **competitive programming**, **systems programming (`C++` / `Rust` / `CUDA`)**, and **full-stack product development (`TypeScript` / `Next.js`)**.
+I'm **Anh Khôi** (`@khoidesu`), a Computer Science undergraduate at **UIT – VNU-HCM** (*University of Information Technology*) focused primarily on **Deep Learning, Computer Vision, and Multimodal AI Systems**. Coming from a high-school **Vietnam Olympiad in Informatics (`VOI`)** background in `C++`, I love bridging mathematical foundations and real-world software — from writing CNN backpropagation in raw `NumPy` without autograd and benchmarking multi-seed vision architectures for in-browser `ONNX` inference, to engineering sandboxed execution servers and multi-actor full-stack platforms.
 
 ```python
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
-class StudentResearcher:
-    education: str = "B.S. in Computer Science · Ten Truong Dai Hoc (202X – Present)"
-    primary_focus: tuple[str, ...] = (
-        "Deep Learning Research",
-        "Efficient LLM Post-Training & Inference",
-        "Autonomous & Multimodal Agent Systems",
+class AnhKhoi:
+    education: str = "B.S. in Computer Science · UIT – VNU-HCM"
+    primary_gravity: tuple[str, ...] = (
+        "Deep Learning & Computer Vision (CNN Ablations, White-Box Backprop, Edge ONNX)",
+        "Multimodal OCR & LLM-Assisted Pipelines (Vision Transformers, Gemini, Applied ML)",
     )
-    polymath_roots: tuple[str, ...] = (
-        "Systems & Kernels (C++20 / CUDA / Rust)",
-        "Competitive Programming (Algorithms & Data Structures)",
-        "Full-Stack Interfaces (TypeScript / Next.js / FastAPI)",
+    engineering_breadth: tuple[str, ...] = (
+        "Event-Driven & Multi-Actor Web Systems (FastAPI, React/TS, PostgreSQL 16, Docker)",
+        "Database Isolation & Code Sandboxing (MS SQL Server 2022, Judge0, Node.js)",
+        "Competitive Programming & Stress-Testing Tooling (C++ · VOI Training)",
     )
-    current_quest: str = "Reproducing foundational papers from scratch & designing reliable reasoning loops"
-    principle: str = "Read the paper. Derive the math. Profile the kernel. Ship the interface."
+    principle: str = "Implement the gradients from scratch. Benchmark across seeds. Ship usable systems."
 ```
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <samp><b>01 / FIRST-PRINCIPLES DL</b></samp><br /><br />
-      <sub>Don't treat models as magic APIs. Derive gradients on paper, implement architectures from raw tensors in PyTorch, and verify every hypothesis with clean ablations.</sub>
+      <samp><b>01 / WHITE-BOX DEEP LEARNING</b></samp><br /><br />
+      <sub>Verify mechanics from the ground up — code forward &amp; backward passes in pure NumPy tested against PyTorch, and run multi-seed controlled ablations (e.g., <code>ResNet-18</code> vs. skip-free <code>Plain-18</code>).</sub>
     </td>
     <td width="33%" valign="top">
-      <samp><b>02 / SYSTEMS &amp; ALGO RIGOR</b></samp><br /><br />
-      <sub>Shaped by competitive programming and systems labs — deeply attentive to asymptotic bounds, memory bandwidth, KV-cache overhead, and tail latency.</sub>
+      <samp><b>02 / MODEL-TO-INTERFACE LOOP</b></samp><br /><br />
+      <sub>Models shouldn't stay trapped in notebooks. Export checkpoints to <code>ONNX Runtime Web</code> for zero-server browser inference, or chain <code>TrOCR</code> + <code>Gemini</code> into live sandboxed IDEs.</sub>
     </td>
     <td width="33%" valign="top">
-      <samp><b>03 / PAPER-TO-PRODUCT</b></samp><br /><br />
-      <sub>Research shouldn't die inside messy notebooks. Package experiments into reproducible CLI harnesses and interactive full-stack playgrounds anyone can test.</sub>
+      <samp><b>03 / SYSTEMS &amp; ALGO RIGOR</b></samp><br /><br />
+      <sub>Shaped by Olympiad <code>C++</code> training — build multi-user platforms with per-tenant database sandboxing, transactional PostgreSQL outbox workers, and deterministic auto-grading.</sub>
     </td>
   </tr>
 </table>
@@ -86,103 +83,98 @@ class StudentResearcher:
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <samp><sub>◈ 01 · DEEP LEARNING RESEARCH</sub></samp>
-      <h3><a href="https://github.com/github-username/nano-flash-lm">nano-flash-lm</a></h3>
-      <p>Minimalist, hackable Transformer pre-training &amp; post-training research suite from scratch: RoPE, GQA, FlashAttention kernels, LoRA/DPO pipelines, and scaling-law ablation trackers.</p>
+    <td colspan="2" valign="top">
+      <samp><sub>◈ 01 · DEEP LEARNING ABLATION STUDY &amp; ZERO-SERVER EDGE INFERENCE</sub></samp>
+      <h3><a href="https://github.com/khoidesu/ImgDictGPT">ImgDictGPT</a> — Multi-Architecture CNN Benchmark &amp; Browser ONNX Playground</h3>
+      <p>Trained <b>5 CNN architectures from scratch</b> on CIFAR-10 across 3 random seeds (<code>SGD + Nesterov + OneCycleLR</code> on Tesla T4) to study residual gradient flow vs. parameter efficiency — led by <b>ResNet-18 (<code>93.37% ± 0.08</code> acc, <code>0.9337</code> Macro-F1)</b> alongside a skip-free <b>Plain-18</b> vanishing-gradient baseline, <b>EfficientNet-B0</b>, <b>MobileNetV1</b>, and a <b>0.15M-param Custom CNN</b>. Exported all checkpoints to <b>ONNX Runtime Web</b> inside a ChatGPT-style interface featuring 100% client-side inference, prediction entropy, top-1/top-2 margins, and 5-model consensus F1 heatmaps.</p>
       <p>
-        <a href="https://github.com/github-username/nano-flash-lm"><img src="https://img.shields.io/github/stars/github-username/nano-flash-lm?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
-        <img src="https://img.shields.io/badge/Paper_Notes-Included-0284c7?style=flat-square" alt="Paper Notes" />
+        <a href="https://github.com/khoidesu/ImgDictGPT"><img src="https://img.shields.io/github/stars/khoidesu/ImgDictGPT?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
+        <img src="https://img.shields.io/badge/Inference-ONNX_Runtime_Web_(Zero--Server)-0284c7?style=flat-square" alt="ONNX Runtime Web" />
+        <img src="https://img.shields.io/badge/ResNet--18-93.37%25_CIFAR--10-059669?style=flat-square" alt="Accuracy" />
       </p>
-      <p><kbd>PyTorch</kbd> <kbd>Triton / CUDA</kbd> <kbd>DPO &amp; LoRA</kbd> <kbd>WandB</kbd></p>
-    </td>
-    <td width="50%" valign="top">
-      <samp><sub>◇ 02 · LLM &amp; MULTI-AGENT HARNESS</sub></samp>
-      <h3><a href="https://github.com/github-username/scholar-agent-studio">scholar-agent-studio</a></h3>
-      <p>End-to-end research assistant &amp; multi-agent evaluation harness: hybrid citation-grounded RAG, sandboxed code execution for verifying claims, and a streaming Next.js workspace.</p>
-      <p>
-        <a href="https://github.com/github-username/scholar-agent-studio"><img src="https://img.shields.io/github/stars/github-username/scholar-agent-studio?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
-        <img src="https://img.shields.io/badge/Live_Demo-Playground-4f46e5?style=flat-square" alt="Playground" />
-      </p>
-      <p><kbd>Python</kbd> <kbd>FastAPI</kbd> <kbd>Next.js</kbd> <kbd>RAG / MCP</kbd></p>
+      <p><kbd>PyTorch</kbd> <kbd>ONNX Runtime Web</kbd> <kbd>ResNet / EfficientNet / MobileNet</kbd> <kbd>JavaScript</kbd> <kbd>Jupyter</kbd></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <samp><sub>⚡ 03 · SYSTEMS &amp; TENSOR ENGINE</sub></samp>
-      <h3><a href="https://github.com/github-username/tinygrad-cpp">tinygrad-cpp</a></h3>
-      <p>Zero-dependency C++20 dynamic autograd &amp; tensor computation engine with SIMD vectorization, custom memory arena pooling, and Python `pybind11` bindings for benchmarking.</p>
+      <samp><sub>◇ 02 · MULTIMODAL OCR, LLM REPAIR &amp; SANDBOX</sub></samp>
+      <h3><a href="https://github.com/khoidesu/Handwritten-IDE">Handwritten-IDE</a></h3>
+      <p>Real-time handwritten Python code editor: segments freehand canvas strokes with <b>OpenCV</b>, runs line-level recognition via <b>PyTorch &amp; Microsoft TrOCR</b>, repairs OCR syntax mistakes with <b>Google Gemini</b>, and executes code inside an isolated Dockerized <b>Judge0</b> cluster.</p>
       <p>
-        <a href="https://github.com/github-username/tinygrad-cpp"><img src="https://img.shields.io/github/stars/github-username/tinygrad-cpp?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
-        <img src="https://img.shields.io/badge/C%2B%2B20-SIMD_%2F_CUDA-059669?style=flat-square" alt="C++20" />
+        <a href="https://github.com/khoidesu/Handwritten-IDE"><img src="https://img.shields.io/github/stars/khoidesu/Handwritten-IDE?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
+        <img src="https://img.shields.io/badge/Pipeline-TrOCR_+_Gemini_+_Judge0-4f46e5?style=flat-square" alt="Pipeline" />
       </p>
-      <p><kbd>C++20</kbd> <kbd>CMake</kbd> <kbd>CUDA</kbd> <kbd>pybind11</kbd></p>
+      <p><kbd>PyTorch</kbd> <kbd>Hugging Face TrOCR</kbd> <kbd>OpenCV</kbd> <kbd>Gemini API</kbd> <kbd>Flask</kbd> <kbd>Docker</kbd></p>
     </td>
     <td width="50%" valign="top">
-      <samp><sub>▣ 04 · FULL-STACK &amp; ALGORITHMS</sub></samp>
-      <h3><a href="https://github.com/github-username/judgeflow">judgeflow</a></h3>
-      <p>Modern distributed online judge &amp; algorithmic training platform for student study groups: isolated container sandboxes, real-time verdict streaming, and complexity visualizer.</p>
+      <samp><sub>⚡ 03 · APPLIED AI &amp; MULTI-ACTOR CONTROL TOWER</sub></samp>
+      <h3><a href="https://github.com/khoidesu/PIVOT">PIVOT (LOGECTION)</a></h3>
+      <p>3-party logistics decision &amp; Control Tower prototype built for <i>AI for Business Innovation</i>. Combines <b>scikit-learn / NumPy</b> ETA modeling, hard-gate slot reservation, <b>FastAPI + PostgreSQL 16</b> transactional outbox workers, and a resizable multi-window workspace simulating up to 8 concurrent actors.</p>
       <p>
-        <a href="https://github.com/github-username/judgeflow"><img src="https://img.shields.io/github/stars/github-username/judgeflow?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
-        <img src="https://img.shields.io/badge/Full--Stack-Dockerized-334155?style=flat-square" alt="Dockerized" />
+        <a href="https://github.com/khoidesu/PIVOT"><img src="https://img.shields.io/github/stars/khoidesu/PIVOT?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
+        <img src="https://img.shields.io/badge/Competition-AI_for_Business_Innovation-059669?style=flat-square" alt="Competition" />
       </p>
-      <p><kbd>TypeScript</kbd> <kbd>Go / Rust</kbd> <kbd>PostgreSQL</kbd> <kbd>Docker</kbd></p>
+      <p><kbd>FastAPI</kbd> <kbd>React</kbd> <kbd>TypeScript</kbd> <kbd>PostgreSQL 16</kbd> <kbd>Scikit-Learn</kbd> <kbd>Leaflet</kbd></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <samp><sub>🛡️ 04 · DATABASE ISOLATION &amp; AUTO-GRADING SERVER</sub></samp>
+      <h3><a href="https://github.com/khoidesu/CS-query">CS-query</a></h3>
+      <p>Concurrent SQL practical exam server across 6 exam codes. Dynamically provisions per-student isolated databases &amp; least-privilege logins on Dockerized <b>MS SQL Server 2022</b>, pairs <b>Node.js (<code>node:sqlite</code>)</b> proctoring with <b>Monaco Editor</b>, and auto-grades <code>DDL</code>, <code>CHECK</code>, <code>FK</code>, <code>TRIGGER</code> &amp; <code>SELECT</code>.</p>
+      <p>
+        <a href="https://github.com/khoidesu/CS-query"><img src="https://img.shields.io/github/stars/khoidesu/CS-query?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
+        <img src="https://img.shields.io/badge/Sandbox-Per--Student_MSSQL_2022-0284c7?style=flat-square" alt="MSSQL Sandbox" />
+      </p>
+      <p><kbd>Node.js</kbd> <kbd>MS SQL Server 2022</kbd> <kbd>T-SQL</kbd> <kbd>SQLite</kbd> <kbd>Monaco Editor</kbd> <kbd>Docker</kbd></p>
+    </td>
+    <td width="50%" valign="top">
+      <samp><sub>▣ 05 · FULL-STACK CAMPUS MARKETPLACE &amp; RBAC</sub></samp>
+      <h3><a href="https://github.com/khoidesu/UIT-Trade-Shop">UIT-Trade-Shop</a></h3>
+      <p>Campus peer-to-peer storefront built for UIT students featuring a custom vanilla JavaScript SPA router, persistent cart store, <b>Flask</b> REST API, and <b>MongoDB</b> backend — enforced by an admin-approved <b>Student ID verification</b> &amp; role-based permission system.</p>
+      <p>
+        <a href="https://github.com/khoidesu/UIT-Trade-Shop"><img src="https://img.shields.io/github/stars/khoidesu/UIT-Trade-Shop?style=flat-square&logo=github&color=161b22" alt="stars" /></a>
+        <img src="https://img.shields.io/badge/Campus-UIT_Student_Verified-334155?style=flat-square" alt="UIT Marketplace" />
+      </p>
+      <p><kbd>JavaScript (SPA)</kbd> <kbd>Python</kbd> <kbd>Flask</kbd> <kbd>MongoDB</kbd> <kbd>RBAC Auth</kbd></p>
     </td>
   </tr>
 </table>
 
-### More Open Source & Explorations
+### More Research Explorations & Algorithmic Tooling
 
-| Repository | Domain | What it explores |
+| Repository | Domain | What it builds & explores |
 | :--- | :--- | :--- |
-| [`vision-diffusion-lab`](https://github.com/github-username/vision-diffusion-lab) | <samp>Deep Learning</samp> | Clean PyTorch implementations of DDPM, Flow Matching, and ViT/CLIP representation probes. |
-| [`cp-handbook`](https://github.com/github-username/cp-handbook) | <samp>Algorithms</samp> | Battle-tested `C++20` templates &amp; proofs for ICPC / Codeforces (segment trees, flows, DP optimizations). |
-| [`raft-kv-rs`](https://github.com/github-username/raft-kv-rs) | <samp>Distributed Sys</samp> | Fault-tolerant key-value store implementing Raft consensus, log compaction, and linearizable reads in Rust. |
-| [`dotfiles`](https://github.com/github-username/dotfiles) | <samp>Dev Workflow</samp> | Reproducible Neovim, tmux, zsh, and remote GPU cluster (`SSH` / `Slurm` / `Docker`) research environment. |
+| [`CNN-visualizer`](https://github.com/khoidesu/CNN-visualizer) | <samp>Deep Learning · 3D</samp> | Step-by-step 3D MNIST CNN simulator (`React` + `Three.js` / `R3F` + `FastAPI`) backed by a **hand-written NumPy forward/backward engine (no autograd)** gradient-checked against PyTorch. |
+| [`Machine-Learning`](https://github.com/khoidesu/Machine-Learning) | <samp>DL / ML Notebooks</samp> | Experimental Jupyter vault covering Deep Learning, CNN backprop derivations, classical ML algorithms, and dataset pipelines. |
+| [`Pet-Detection-Engine`](https://github.com/khoidesu/Pet-Detection-Engine) | <samp>Computer Vision</samp> | 9-class animal recognition web service integrating `TensorFlow / Keras` (`keras_model.h5`), `NumPy`, `Pillow`, and `Flask`. |
+| [`VOI-solve`](https://github.com/khoidesu/VOI-solve) & [`CrTEST`](https://github.com/khoidesu/CrTEST) | <samp>Algorithms · C++</samp> | Vietnam Olympiad in Informatics (`VOI`) solution archive & automated `C++` brute-force vs. optimal stress-testing generator for *Themis*. |
 
 ---
 
 ## 🧪 Research Lab & Study Vault
 
-> *As an undergraduate, my strongest credential is building and documenting in public — turning papers, textbooks, and contest problems into reproducible code.*
+> *Instead of black-box API wrappers, I use coursework and side projects to dissect how neural networks, compilers/judges, and distributed workflows behave under the hood.*
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>📖 Paper Reproductions &amp; Reading Notes</h4>
-      <p><sub>Annotated mathematical derivations paired with minimal single-file PyTorch reproductions (&lt;500 LoC each).</sub></p>
+      <h4>📖 Deep Learning From Scratch &amp; Empirical Labs</h4>
+      <p><sub>White-box implementations, gradient verification, and deployment experiments.</sub></p>
       <ul>
-        <li><b>Sequence &amp; Attention:</b> Transformer, FlashAttention tiling intuition, RoPE, MLA &amp; KV-Cache quantization</li>
-        <li><b>Generative &amp; Multimodal:</b> Flow Matching, Latent Diffusion, CLIP / SigLIP contrastive alignment</li>
-        <li><b>Post-Training &amp; Reasoning:</b> LoRA / QLoRA, DPO, GRPO reinforcement learning for reasoning traces</li>
+        <li><b>Autograd-Free Backprop (<a href="https://github.com/khoidesu/CNN-visualizer">CNN-visualizer</a>):</b> Derived &amp; implemented <code>Conv2d</code>, <code>ReLU</code>, <code>MaxPool</code>, <code>Linear</code>, and <code>Softmax + Cross-Entropy</code> gradients in pure <code>NumPy</code>, verified against PyTorch and rendered as interactive 3D feature maps.</li>
+        <li><b>Residual vs. Plain Nets (<a href="https://github.com/khoidesu/ImgDictGPT">ImgDictGPT</a>):</b> Quantified vanishing-gradient behavior, parameter/FLOPs trade-offs, and browser ONNX quantization/latency across 5 CNN families.</li>
+        <li><b>Vision-to-Code Pipelines (<a href="https://github.com/khoidesu/Handwritten-IDE">Handwritten-IDE</a>):</b> Line-segmented OpenCV preprocessing feeding <code>TrOCR</code> vision-encoder-decoder transformers + LLM AST repair.</li>
       </ul>
-      <details>
-        <summary><samp>▸ View current research questions I'm exploring</samp></summary>
-        <br />
-        <sub>
-          1. How can small reasoning models dynamically allocate test-time compute without verbose token waste?<br />
-          2. Bridging latent-space world models with verifiable tool-use loops.<br />
-          3. Hardware-aware sparsity &amp; quantization on consumer GPUs.
-        </sub>
-      </details>
     </td>
     <td width="50%" valign="top">
-      <h4>🏆 Competitive Programming &amp; CS Core</h4>
-      <p><sub>Algorithmic problem solving &amp; low-level coursework built without black-box shortcuts.</sub></p>
+      <h4>🏆 Competitive Programming &amp; Systems Craft</h4>
+      <p><sub>Olympiad problem-solving discipline applied to multi-tenant system design.</sub></p>
       <ul>
-        <li><b>Competitive Programming:</b> <code>XXX+</code> problems solved across Codeforces, AtCoder &amp; LeetCode (Graph Theory, DP, Data Structures)</li>
-        <li><b>Systems From Scratch:</b> Custom UNIX shell &amp; virtual memory allocator, mini-compiler (SSA IR), CUDA matrix-multiply tiling benchmarks</li>
-        <li><b>Math Foundations:</b> Linear Algebra, Convex Optimization, Measure-Theoretic Probability &amp; Information Theory</li>
+        <li><b>VOI Algorithmic Foundation (<a href="https://github.com/khoidesu/VOI-solve">VOI-solve</a>):</b> Intensive high-school training in <code>C++</code> covering dynamic programming, graph theory, bitwise combinatorics, and data structures.</li>
+        <li><b>Offline Judge &amp; Differential Testing (<a href="https://github.com/khoidesu/CrTEST">CrTEST</a> &amp; <a href="https://github.com/khoidesu/copytothemis">copytothemis</a>):</b> Built automated test generators benchmarking brute-force oracles against optimized solutions for <i>Themis</i> contests.</li>
+        <li><b>Multi-Tenant Sandboxing (<a href="https://github.com/khoidesu/CS-query">CS-query</a>):</b> Pre-warmed, least-privilege SQL Server container environments &amp; automated constraint/trigger verification for live university practical exams.</li>
       </ul>
-      <details>
-        <summary><samp>▸ View honors, hackathons &amp; academic milestones</samp></summary>
-        <br />
-        <sub>
-          • <b>[Year]</b> — ICPC Regional / University Programming Contest Finalist<br />
-          • <b>[Year]</b> — Undergraduate AI Research Lab Student Member (<i>Topic / Advisor</i>)<br />
-          • <b>[Year]</b> — Hackathon Winner / Merit Scholarship Recipient
-        </sub>
-      </details>
     </td>
   </tr>
 </table>
@@ -193,20 +185,20 @@ class StudentResearcher:
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,pytorch,cpp,rust,ts,nextjs,fastapi,go,docker,linux,git,neovim,postgres,tailwind&amp;theme=dark&amp;perline=14" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,pytorch,cpp,rust,ts,nextjs,fastapi,go,docker,linux,git,neovim,postgres,tailwind&amp;theme=light&amp;perline=14" />
-    <img alt="Technical Stack Icons" src="https://skillicons.dev/icons?i=py,pytorch,cpp,rust,ts,nextjs,fastapi,go,docker,linux,git,neovim,postgres,tailwind&amp;theme=dark&amp;perline=14" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&amp;theme=dark&amp;perline=16" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&amp;theme=light&amp;perline=16" />
+    <img alt="Technical Stack Icons" src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv,ts,js,react,threejs,fastapi,flask,nodejs,cpp,postgres,mongodb,docker,git&amp;theme=dark&amp;perline=16" />
   </picture>
 </div>
 
 <br />
 
-| Layer | Core Languages & Tools | Focus in Practice |
+| Layer | Core Languages & Ecosystem | What I Build With It |
 | :--- | :--- | :--- |
-| **◈ Deep Learning & AI** | `Python` `PyTorch` `JAX` `Einops` `Hugging Face` `Triton` `WandB` | Architecture prototyping, custom loss/training loops, representation analysis, quantization |
-| **◇ LLM & Agent Systems** | `vLLM` `FastAPI` `MCP` `Hybrid RAG` `Pydantic` `Eval Harnesses` | Tool-using agents, streaming structured outputs, deterministic evals, citation grounding |
-| **⚡ Systems & Algorithms** | `C++20` `Rust` `CUDA` `C` `CMake` `Linux` `Docker` | Low-latency engines, competitive programming, concurrency, memory profiling |
-| **▣ Full-Stack & DX** | `TypeScript` `Next.js` `React` `Vue` `TailwindCSS` `PostgreSQL` | Interactive model playgrounds, real-time streaming UIs, clean developer CLIs |
+| **◈ Deep Learning & CV** | `Python` `PyTorch` `ONNX Runtime Web` `Hugging Face (TrOCR)` `TensorFlow / Keras` `OpenCV` `NumPy` `Scikit-Learn` | Multi-seed CNN training & ablations, pure-NumPy backprop engines, OCR pipelines, client-side browser inference |
+| **◇ Applied AI & LLM Loops** | `Google Gemini API` `Three.js / R3F` `Jupyter` `ETA & Feasibility Models` | LLM-assisted OCR code repair, interactive 3D tensor/feature-map visualizers, decision-support prototypes |
+| **⚡ Backend, DBs & Sandboxes** | `FastAPI` `Flask` `Node.js` `PostgreSQL 16` `MS SQL Server 2022 (T-SQL)` `MongoDB` `SQLite` `Judge0` `Docker` | Per-candidate isolated SQL exam servers, transactional PostgreSQL outbox workers, sandboxed code runners |
+| **▣ Frontend & Algorithms** | `TypeScript` `JavaScript` `React` `Vite` `Leaflet` `Monaco Editor` `TailwindCSS` `C++` | Multi-window split-pane Control Towers, browser IDEs, VOI competitive programming & stress-test generators |
 
 ---
 
@@ -247,9 +239,9 @@ class StudentResearcher:
 
 ## 🤝 Colophon & Connect
 
-Always excited to chat about **deep learning papers, efficient inference, open-source developer tools, competitive programming, or research internship opportunities**. Feel free to open an issue, drop an email, or connect!
+Always excited to connect over **deep learning & computer vision research, interactive model interpretability, applied AI systems, competitive programming, or engineering/research internships**. Feel free to open an issue or reach out at [`anhkhoi11077@gmail.com`](mailto:anhkhoi11077@gmail.com)!
 
 <div align="center">
   <br />
-  <samp><sub>Crafted with first-principles curiosity · Auto-updated via GitHub Actions</sub></samp>
+  <samp><sub>Anh Khôi (@khoidesu) · UIT – VNU-HCM · Auto-updated via GitHub Actions</sub></samp>
 </div>

@@ -12,6 +12,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -20,38 +21,40 @@ LANG_COLORS = {
     "Python": "#3572A5",
     "C++": "#f34b7d",
     "TypeScript": "#3178c6",
+    "JavaScript": "#f1e05a",
+    "T-SQL": "#e38c00",
+    "TSQL": "#e38c00",
     "Rust": "#dea584",
-    "Cuda": "#3A4E3A",
     "CUDA": "#76B900",
     "C": "#555555",
     "Go": "#00ADD8",
-    "JavaScript": "#f1e05a",
     "Java": "#b07219",
     "Jupyter Notebook": "#DA5B0B",
     "Vue": "#41b883",
     "Shell": "#89e051",
-    "HTML": "#e34c26",
-    "CSS": "#563d7c",
-    "Kotlin": "#A97BFF",
-    "Swift": "#F05138",
+}
+
+DISPLAY_NAMES = {
+    "TSQL": "T-SQL",
 }
 
 DEMO_STATS = {
-    "username": "your-username",
-    "public_repos": 28,
-    "total_stars": 340,
-    "followers": 125,
-    "commits_year": 1140,
-    "prs": 86,
-    "issues": 42,
+    "username": "khoidesu",
+    "public_repos": 23,
+    "non_fork_repos": 21,
+    "total_stars": 1,
+    "commits_year": 124,
+    "core_langs": 6,
+    "active_since": "2022",
+    "prs": 2,
     "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC"),
-    "is_demo": True,
+    "is_demo": False,
     "languages": [
-        ("Python", 43.5, "#3572A5"),
-        ("C++", 21.0, "#f34b7d"),
-        ("TypeScript", 18.5, "#3178c6"),
-        ("Rust", 10.2, "#dea584"),
-        ("CUDA", 6.8, "#76B900"),
+        ("Python", 52.8, "#3572A5"),
+        ("JavaScript", 30.4, "#f1e05a"),
+        ("TypeScript", 11.4, "#3178c6"),
+        ("T-SQL", 2.8, "#e38c00"),
+        ("C++", 2.6, "#f34b7d"),
     ],
 }
 
@@ -59,7 +62,7 @@ DEMO_STATS = {
 def github_request(url: str, token: str | None = None, payload: dict | None = None) -> dict | list:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "editorial-bento-profile-generator",
+        "User-Agent": "khoidesu-editorial-bento-telemetry",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -72,14 +75,26 @@ def github_request(url: str, token: str | None = None, payload: dict | None = No
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_github_data(username: str, token: str | None) -> dict:
+def read_cached_commits(out_dir: Path) -> int:
+    existing = out_dir / "telemetry-dark.svg"
+    if not existing.exists():
+        return 0
+    try:
+        txt = existing.read_text(encoding="utf-8")
+        m = re.search(r"COMMITS \(1Y\)</text>\s*<text[^>]*>(\d+)</text>", txt)
+        return int(m.group(1)) if m else 0
+    except Exception:
+        return 0
+
+
+def fetch_github_data(username: str, token: str | None, out_dir: Path) -> dict:
     if not username or username.lower() in ("your-username", "demo"):
         return DEMO_STATS
 
     try:
         user_info = github_request(f"https://api.github.com/users/{username}", token)
     except Exception as exc:
-        print(f"[warn] Could not fetch user '{username}' ({exc}); falling back to starter preview.")
+        print(f"[warn] Could not fetch user '{username}' ({exc}); using cached defaults.")
         return DEMO_STATS
 
     repos = []
@@ -99,10 +114,12 @@ def fetch_github_data(username: str, token: str | None) -> dict:
     non_forks = [r for r in repos if not r.get("fork")]
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
 
-    # Aggregate language bytes across top 30 most recently pushed non-fork repos
+    # Aggregate language bytes across owned non-fork repos.
+    # Weight .ipynb at 0.12x and fold into Python so embedded base64 plots inside notebooks
+    # don't drown out actual source code in Python, TypeScript, T-SQL, and C++.
     lang_bytes: dict[str, int] = {}
-    excluded = {"HTML", "CSS", "Makefile", "CMake", "Dockerfile"}
-    for repo in non_forks[:30]:
+    excluded = {"HTML", "CSS", "Makefile", "CMake", "Dockerfile", "Mako", "PHP", "Shell"}
+    for repo in non_forks[:35]:
         lang_url = repo.get("languages_url")
         if not lang_url:
             continue
@@ -110,16 +127,21 @@ def fetch_github_data(username: str, token: str | None) -> dict:
             ldata = github_request(lang_url, token)
             if isinstance(ldata, dict):
                 for lang, count in ldata.items():
-                    if lang not in excluded:
-                        lang_bytes[lang] = lang_bytes.get(lang, 0) + int(count)
+                    if lang in excluded:
+                        continue
+                    if lang == "Jupyter Notebook":
+                        lang_bytes["Python"] = lang_bytes.get("Python", 0) + max(int(int(count) * 0.22), 1)
+                    else:
+                        disp = DISPLAY_NAMES.get(lang, lang)
+                        lang_bytes[disp] = lang_bytes.get(disp, 0) + int(count)
         except Exception:
             primary = repo.get("language")
             if primary and primary not in excluded:
-                lang_bytes[primary] = lang_bytes.get(primary, 0) + max(int(repo.get("size", 1)) * 1024, 1024)
+                disp = "Python" if primary == "Jupyter Notebook" else DISPLAY_NAMES.get(primary, primary)
+                lang_bytes[disp] = lang_bytes.get(disp, 0) + max(int(repo.get("size", 1)) * 512, 1024)
 
-    commits_year = 0
+    commits_year = read_cached_commits(out_dir)
     prs_total = 0
-    issues_total = 0
 
     if token:
         query = """
@@ -130,7 +152,6 @@ def fetch_github_data(username: str, token: str | None) -> dict:
               restrictedContributionsCount
             }
             pullRequests(states: [OPEN, CLOSED, MERGED]) { totalCount }
-            issues(states: [OPEN, CLOSED]) { totalCount }
           }
         }
         """
@@ -146,9 +167,8 @@ def fetch_github_data(username: str, token: str | None) -> dict:
                 cc.get("restrictedContributionsCount", 0)
             )
             prs_total = int((u.get("pullRequests") or {}).get("totalCount", 0))
-            issues_total = int((u.get("issues") or {}).get("totalCount", 0))
         except Exception as exc:
-            print(f"[warn] GraphQL query skipped ({exc}); using REST metrics.")
+            print(f"[warn] GraphQL query skipped ({exc}); using REST + cached metrics.")
 
     total_b = sum(lang_bytes.values())
     if total_b > 0:
@@ -165,14 +185,17 @@ def fetch_github_data(username: str, token: str | None) -> dict:
     else:
         languages = DEMO_STATS["languages"]
 
+    created_at = str(user_info.get("created_at") or "2022")[:4]
+
     return {
         "username": username,
-        "public_repos": int(user_info.get("public_repos", len(non_forks))),
+        "public_repos": int(user_info.get("public_repos", len(repos))),
+        "non_fork_repos": len(non_forks),
         "total_stars": total_stars,
-        "followers": int(user_info.get("followers", 0)),
         "commits_year": commits_year,
+        "core_langs": max(len(lang_bytes), len(languages)),
+        "active_since": created_at,
         "prs": prs_total,
-        "issues": issues_total,
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d UTC"),
         "is_demo": False,
         "languages": languages,
@@ -198,15 +221,19 @@ def render_telemetry_svg(stats: dict, theme: str) -> str:
     indigo = "#818cf8" if dark else "#4f46e5"
 
     commits_label = fmt_num(stats["commits_year"]) if stats["commits_year"] > 0 else "Active"
-    prs_label = fmt_num(stats["prs"]) if stats["prs"] > 0 else "OSS"
+    sixth_cell = (
+        ("STARS EARNED", fmt_num(stats["total_stars"]), indigo)
+        if stats.get("total_stars", 0) >= 10
+        else ("PRIMARY TRACK", "DL · AI", indigo)
+    )
 
     items = [
         ("COMMITS (1Y)", commits_label, accent),
-        ("STARS EARNED", fmt_num(stats["total_stars"]), emerald),
-        ("PUBLIC REPOS", fmt_num(stats["public_repos"]), indigo),
-        ("PULL REQUESTS", prs_label, accent),
-        ("FOLLOWERS", fmt_num(stats["followers"]), emerald),
-        ("ISSUES / NOTES", fmt_num(stats["issues"]) if stats["issues"] > 0 else "Lab", indigo),
+        ("PUBLIC REPOS", fmt_num(stats["public_repos"]), emerald),
+        ("ORIGINAL REPOS", fmt_num(stats.get("non_fork_repos", stats["public_repos"])), indigo),
+        ("CORE LANGUAGES", f"{stats.get('core_langs', 5)}+", accent),
+        ("ACTIVE SINCE", str(stats.get("active_since", "2022")), emerald),
+        sixth_cell,
     ]
 
     cells_svg = []
@@ -294,7 +321,7 @@ def render_languages_svg(stats: dict, theme: str) -> str:
   </style>
   <rect x="1" y="1" width="578" height="230" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.4" />
   <text x="24" y="36" fill="{title_fg}" font-size="15" font-weight="700" class="sans">◇ Codebase Language Footprint</text>
-  <text x="554" y="35" text-anchor="end" fill="{sub_fg}" font-size="10.5" class="mono">NON-FORK REPOS</text>
+  <text x="554" y="35" text-anchor="end" fill="{sub_fg}" font-size="10.5" class="mono">NON-FORK · IPYNB NORMALIZED</text>
   <line x1="24" y1="50" x2="556" y2="50" stroke="{divider}" stroke-width="1" />
   <rect x="24" y="66" width="532" height="12" rx="6" fill="{track_bg}" />
   <g clip-path="url(#barClip)">
@@ -305,103 +332,23 @@ def render_languages_svg(stats: dict, theme: str) -> str:
 """
 
 
-def render_placeholder_graph_svg(title: str, subtitle: str, theme: str) -> str:
-    dark = theme == "dark"
-    bg = "#0d1117" if dark else "#ffffff"
-    border = "#30363d" if dark else "#d0d7de"
-    title_fg = "#f0f6fc" if dark else "#0f172a"
-    sub_fg = "#8b949e" if dark else "#64748b"
-    cell_off = "#161b22" if dark else "#ebedf0"
-    palette = ["#0e4429", "#006d32", "#26a641", "#39d353"] if dark else ["#9be9a8", "#40c463", "#30a14e", "#216e39"]
-
-    squares = []
-    for col in range(44):
-        for row in range(5):
-            val = (col * 7 + row * 13) % 11
-            fill = cell_off if val < 5 else palette[(val - 5) % len(palette)]
-            cx = 36 + col * 18
-            cy = 72 + row * 18
-            squares.append(f'<rect x="{cx}" y="{cy}" width="13" height="13" rx="3" fill="{fill}" />')
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 185" width="100%" height="100%" role="img" aria-label="{html.escape(title)}">
-  <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }}
-  </style>
-  <rect x="1" y="1" width="858" height="183" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.4" />
-  <text x="36" y="36" fill="{title_fg}" font-size="14" font-weight="700" class="sans">{html.escape(title)}</text>
-  <text x="36" y="54" fill="{sub_fg}" font-size="11.5" class="mono">{html.escape(subtitle)}</text>
-  {''.join(squares)}
-</svg>
-"""
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Editorial Bento GitHub telemetry SVGs.")
-    parser.add_argument("--user", default=os.environ.get("GITHUB_ACTOR", "your-username"))
+    parser.add_argument("--user", default=os.environ.get("GITHUB_ACTOR", "khoidesu"))
     parser.add_argument("--out-dir", default="assets/generated")
-    parser.add_argument("--init-placeholders", action="store_true", help="Also create starter snake/3d placeholders if missing")
     args = parser.parse_args()
-
-    token = os.environ.get("GITHUB_TOKEN") or None
-    stats = fetch_github_data(args.user, token)
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    token = os.environ.get("GITHUB_TOKEN") or None
+    stats = fetch_github_data(args.user, token, out_dir)
 
     (out_dir / "telemetry-dark.svg").write_text(render_telemetry_svg(stats, "dark"), encoding="utf-8")
     (out_dir / "telemetry-light.svg").write_text(render_telemetry_svg(stats, "light"), encoding="utf-8")
     (out_dir / "languages-dark.svg").write_text(render_languages_svg(stats, "dark"), encoding="utf-8")
     (out_dir / "languages-light.svg").write_text(render_languages_svg(stats, "light"), encoding="utf-8")
-    print(f"[ok] Generated telemetry & language SVGs in {out_dir}")
-
-    if args.init_placeholders:
-        snake_dir = Path("profile-snake-contrib")
-        snake_dir.mkdir(parents=True, exist_ok=True)
-        snake_dark = snake_dir / "github-contribution-grid-snake-dark.svg"
-        snake_light = snake_dir / "github-contribution-grid-snake.svg"
-        if not snake_dark.exists():
-            snake_dark.write_text(
-                render_placeholder_graph_svg(
-                    "Contribution Snake Grid (Starter Preview)",
-                    "Auto-replaced by .github/workflows/snake.yml once pushed to GitHub",
-                    "dark",
-                ),
-                encoding="utf-8",
-            )
-        if not snake_light.exists():
-            snake_light.write_text(
-                render_placeholder_graph_svg(
-                    "Contribution Snake Grid (Starter Preview)",
-                    "Auto-replaced by .github/workflows/snake.yml once pushed to GitHub",
-                    "light",
-                ),
-                encoding="utf-8",
-            )
-
-        c3d_dir = Path("profile-3d-contrib")
-        c3d_dir.mkdir(parents=True, exist_ok=True)
-        c3d_dark = c3d_dir / "profile-night-view.svg"
-        c3d_light = c3d_dir / "profile-gitblock.svg"
-        if not c3d_dark.exists():
-            c3d_dark.write_text(
-                render_placeholder_graph_svg(
-                    "3D Isometric Contribution Landscape (Dark Preview)",
-                    "Auto-replaced by .github/workflows/contrib-3d.yml once pushed to GitHub",
-                    "dark",
-                ),
-                encoding="utf-8",
-            )
-        if not c3d_light.exists():
-            c3d_light.write_text(
-                render_placeholder_graph_svg(
-                    "3D Isometric Contribution Landscape (Light Preview)",
-                    "Auto-replaced by .github/workflows/contrib-3d.yml once pushed to GitHub",
-                    "light",
-                ),
-                encoding="utf-8",
-            )
-        print("[ok] Verified starter snake & 3D contribution SVG placeholders.")
+    print(f"[ok] Generated telemetry & language SVGs for @{args.user} in {out_dir}")
 
 
 if __name__ == "__main__":
