@@ -1,12 +1,8 @@
 <div align="center">
 
-  <!-- Custom Dark/Light Adaptive Editorial SVG Hero Banner -->
+  <!-- Animated Pixel-Art Hero Banner -->
   <a href="https://github.com/khoidesu">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-      <img alt="Anh Khôi (@khoidesu) - Deep Learning Research, Multimodal AI &amp; Systems Builder" src="./assets/hero-dark.svg" width="100%" />
-    </picture>
+    <img alt="Anh Khôi (@khoidesu) - Deep Learning Research, Multimodal AI &amp; Systems Builder" src="./assets/hero.gif" width="100%" />
   </a>
 
   <br />
